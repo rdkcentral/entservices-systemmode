@@ -564,6 +564,8 @@ jobs:
           -DTHUNDER_VERSION=4
           -DTHUNDER_VERSION_MAJOR=4
           -DTHUNDER_VERSION_MINOR=4
+          -UDEVICESETTINGS_PLUGIN_MOCKS
+          -UDSPLUGINMOCKS
           -DDEVICE_TYPE=AVOutputTV
           -DPLUGIN_PERSISTENTSTORE_PATH="/tmp/secure/persistent/rdkservicestore"
           -DPLUGIN_PERSISTENTSTORE_LEGACYPATH="/tmp/persistent/rdkservicestore"
