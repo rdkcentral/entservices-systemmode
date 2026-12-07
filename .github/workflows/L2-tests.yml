@@ -99,7 +99,7 @@ jobs:
         with:
           repository: rdkcentral/entservices-displaysettings
           path: entservices-displaysettings
-          ref: topic/RDKEMW-6755_dsPlugin_COMRPC
+          ref: develop
 
       - name: Checkout entservices-displaysettings-testframework
         if: ${{ inputs.caller_source == 'testframework' }}
@@ -107,7 +107,7 @@ jobs:
         with:
           repository: rdkcentral/entservices-displaysettings
           path: entservices-displaysettings
-          ref: topic/RDKEMW-6755_dsPlugin_COMRPC
+          ref: develop
          
       - name: Checkout entservices-systemmode
         if: ${{ inputs.caller_source == 'local' }}
