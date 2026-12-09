@@ -396,7 +396,11 @@ jobs:
           -B build/entservices-displaysettings
           -DCMAKE_INSTALL_PREFIX="$GITHUB_WORKSPACE/install/usr"
           -DCMAKE_MODULE_PATH="$GITHUB_WORKSPACE/install/tools/cmake"
-          -DCMAKE_CXX_FLAGS="-DEXCEPTIONS_ENABLE=ON"
+          "-DCMAKE_CXX_FLAGS=
+          -DEXCEPTIONS_ENABLE=ON
+          -I $GITHUB_WORKSPACE/entservices-testframework/Tests/headers
+          -I $GITHUB_WORKSPACE/entservices-testframework/Tests/mocks
+          -I $GITHUB_WORKSPACE/entservices-helpers/helpers"
           -DUSE_THUNDER_R4=ON
           -DCOMCAST_CONFIG=OFF
           -DRDK_SERVICES_COVERITY=ON
