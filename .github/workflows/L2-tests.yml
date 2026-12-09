@@ -93,6 +93,13 @@ jobs:
           path: entservices-powermanager
           ref: develop
 
+      - name: Checkout entservices-displaysettings
+        uses: actions/checkout@v3
+        with:
+          repository: rdkcentral/entservices-displaysettings
+          path: entservices-displaysettings
+          ref: develop
+
       - name: Checkout entservices-systemmode
         if: ${{ inputs.caller_source == 'local' }}
         uses: actions/checkout@v3
@@ -381,6 +388,25 @@ jobs:
           cmake --build build/entservices-powermanager -j8
           &&
           cmake --install build/entservices-powermanager
+
+      - name: Build entservices-displaysettings
+        run: >
+          cmake -G Ninja
+          -S "$GITHUB_WORKSPACE/entservices-displaysettings"
+          -B build/entservices-displaysettings
+          -DCMAKE_INSTALL_PREFIX="$GITHUB_WORKSPACE/install/usr"
+          -DCMAKE_MODULE_PATH="$GITHUB_WORKSPACE/install/tools/cmake"
+          -DCMAKE_CXX_FLAGS="-DEXCEPTIONS_ENABLE=ON"
+          -DUSE_THUNDER_R4=ON
+          -DCOMCAST_CONFIG=OFF
+          -DRDK_SERVICES_COVERITY=ON
+          -DRDK_SERVICE_L2_TEST=OFF
+          -DRDK_SERVICES_L1_TEST=OFF
+          -DPLUGIN_DISPLAYSETTINGS=ON
+          &&
+          cmake --build build/entservices-displaysettings -j8
+          &&
+          cmake --install build/entservices-displaysettings
           
       - name: Build entservices-systemmode
         run: >
