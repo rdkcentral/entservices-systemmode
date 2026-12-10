@@ -360,7 +360,26 @@ jobs:
           cmake --build build/entservices-helpers
           &&
           cmake --install build/entservices-helpers
-          
+
+      - name: Copy DeviceSettings HAL headers
+        run: >
+          mkdir -p "$GITHUB_WORKSPACE/install/usr/include"
+          &&
+          cp -r "$GITHUB_WORKSPACE/rdk-halif-device_settings/include/." "$GITHUB_WORKSPACE/install/usr/include/"
+
+      - name: Build ds-hal stub
+        run: >
+          cmake
+          -S "$GITHUB_WORKSPACE/entservices-testframework/Tests/mocks/devicesettings"
+          -B build/ds-hal
+          -DCMAKE_INSTALL_PREFIX="$GITHUB_WORKSPACE/install/usr"
+          -DCMAKE_CXX_FLAGS="-I $GITHUB_WORKSPACE/install/usr/include"
+          &&
+          cmake --build build/ds-hal -j8
+          &&
+          cmake --install build/ds-hal
+
+  
       - name: Build entservices-powermanager
         run: >
           cmake
@@ -591,25 +610,6 @@ jobs:
           cmake --build build/entservices-systemmode
           &&
           cmake --install build/entservices-systemmode
-
-      - name: Copy DeviceSettings HAL headers
-        run: >
-          mkdir -p "$GITHUB_WORKSPACE/install/usr/include"
-          &&
-          cp -r "$GITHUB_WORKSPACE/rdk-halif-device_settings/include/." "$GITHUB_WORKSPACE/install/usr/include/"
-
-      - name: Build ds-hal stub
-        run: >
-          cmake
-          -S "$GITHUB_WORKSPACE/entservices-testframework/Tests/mocks/devicesettings"
-          -B build/ds-hal
-          -DCMAKE_INSTALL_PREFIX="$GITHUB_WORKSPACE/install/usr"
-          -DCMAKE_CXX_FLAGS="-I $GITHUB_WORKSPACE/install/usr/include"
-          &&
-          cmake --build build/ds-hal -j8
-          &&
-          cmake --install build/ds-hal
-
 
       - name: Build entservices-testframework
         run: >
