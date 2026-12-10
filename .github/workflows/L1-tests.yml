@@ -123,7 +123,7 @@ jobs:
         with:
           repository: rdkcentral/entservices-testframework
           path: entservices-testframework
-          ref: 2.1.0
+          ref: 2.1.9
 
       - name: Checkout entservices-systemmode
         if: ${{ inputs.caller_source == 'local' }}
