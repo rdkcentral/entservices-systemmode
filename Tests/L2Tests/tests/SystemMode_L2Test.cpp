@@ -17,7 +17,6 @@
  * limitations under the License.
  */
 
-#include "FrontPanelIndicatorMock.h"
 #include "L2Tests.h"
 #include "L2TestsMock.h"
 #include "MfrMock.h"
