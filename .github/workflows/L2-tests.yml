@@ -635,7 +635,6 @@ jobs:
           -Werror -Wall -Wno-unused-result -Wno-deprecated-declarations -Wno-error=format=
           -Wl,--no-as-needed
           -DUSE_IARMBUS
-          -DDEVICESETTINGS_PLUGIN_MOCKS
           -DENABLE_ERM
           -DRDK_LOG_MILESTONE
           -DRDK_SERVICE_L2_TEST
