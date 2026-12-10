@@ -22,7 +22,6 @@
 #include "MfrMock.h"
 #include "PowerManagerHalMock.h"
 #include "deepSleepMgr.h"
-#include "devicesettings.h"
 #include <chrono>
 #include <condition_variable>
 #include <fstream>
